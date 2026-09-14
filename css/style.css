@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=A Dripping Marker&family=MARSNEVENEKSK&display=swap');
 
+.calibri-text {
+    font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -141,19 +145,6 @@ nav a.active::after {
     font-family: 'A Dripping Marker', cursive;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /*carousel section*/
 .carousel-section {
     background: #efe7da;
@@ -248,7 +239,7 @@ nav a.active::after {
     flex: 0 0 calc(20% - 16px);
     min-width: 200px;
     background: #faf8f5;
-    border-radius: 20px;
+    border-radius: 30px;
     overflow: hidden;
     box-shadow: 0 4px 15px rgba(0,0,0,0.05);
     transition: 0.3s;
