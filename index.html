@@ -209,12 +209,74 @@
 </footer>
 
 <script>
+    // const track = document.getElementById('carouselTrack');
+    // const prevBtn = document.getElementById('prevBtn');
+    // const nextBtn = document.getElementById('nextBtn');
+    //
+    // const totalCards = document.querySelectorAll('.food-card').length;
+    // let currentIndex = 0;
+    //
+    // function getVisibleCards() {
+    //     if (window.innerWidth <= 500) return 2;
+    //     if (window.innerWidth <= 768) return 3;
+    //     if (window.innerWidth <= 1024) return 4;
+    //     return 5;
+    // }
+    //
+    // function getCardWidth() {
+    //     const card = document.querySelector('.food-card');
+    //     return card.offsetWidth + 20;
+    // }
+    //
+    // function updateCarousel() {
+    //     const offset = currentIndex * getCardWidth();
+    //     track.style.transform = `translateX(-${offset}px)`;
+    // }
+    //
+    // nextBtn.addEventListener('click', () => {
+    //     const visible = getVisibleCards();
+    //     const maxIndex = totalCards - visible;
+    //
+    //     if (currentIndex < maxIndex) {
+    //         currentIndex++;
+    //     } else {
+    //         // Если дошли до конца — перепрыгиваем в начало
+    //         currentIndex = 0;
+    //         track.style.transition = 'none';
+    //         updateCarousel();
+    //         // Форсируем перерисовку
+    //         void track.offsetHeight;
+    //         track.style.transition = 'transform 0.5s ease';
+    //         return;
+    //     }
+    //     updateCarousel();
+    // });
+    //
+    // prevBtn.addEventListener('click', () => {
+    //     if (currentIndex > 0) {
+    //         currentIndex--;
+    //     } else {
+    //         // Если в начале — перепрыгиваем в конец
+    //         const visible = getVisibleCards();
+    //         currentIndex = totalCards - visible;
+    //         track.style.transition = 'none';
+    //         updateCarousel();
+    //         void track.offsetHeight;
+    //         track.style.transition = 'transform 0.5s ease';
+    //         return;
+    //     }
+    //     updateCarousel();
+    // });
+    //
+    // window.addEventListener('resize', updateCarousel);
+    // updateCarousel();
+
     const track = document.getElementById('carouselTrack');
     const prevBtn = document.getElementById('prevBtn');
     const nextBtn = document.getElementById('nextBtn');
 
-    const totalCards = document.querySelectorAll('.food-card').length;
-    let currentIndex = 0;
+    const originalCards = [...track.querySelectorAll('.food-card')];
+    const totalCards = originalCards.length;
 
     function getVisibleCards() {
         if (window.innerWidth <= 500) return 2;
@@ -223,53 +285,157 @@
         return 5;
     }
 
+    // Клонируем по максимуму (5) — чтобы хватало при любом ресайзе
+    const cloneCount = Math.min(5, totalCards);
+
+    // Левые клоны (последние карточки, в обратном порядке)
+    originalCards.slice(-cloneCount).reverse().forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.classList.add('clone');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('a, button').forEach(el => el.tabIndex = -1);
+        track.prepend(clone);
+    });
+
+    // Правые клоны (первые карточки)
+    originalCards.slice(0, cloneCount).forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.classList.add('clone');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('a, button').forEach(el => el.tabIndex = -1);
+        track.appendChild(clone);
+    });
+
+    // Стартуем на первой реальной карточке
+    let currentIndex = cloneCount;
+    let isAnimating = false;
+
     function getCardWidth() {
-        const card = document.querySelector('.food-card');
-        return card.offsetWidth + 20;
+        const card = track.querySelector('.food-card');
+        const gap = 20; // из CSS: .carousel-track { gap: 20px }
+        return card.offsetWidth + gap;
     }
 
-    function updateCarousel() {
+    function updateCarousel(animate = true) {
         const offset = currentIndex * getCardWidth();
-        track.style.transform = `translateX(-${offset}px)`;
+
+        if (!animate) {
+            track.style.transition = 'none';
+            track.style.transform = `translateX(-${offset}px)`;
+            void track.offsetHeight;
+            track.style.transition = '';
+        } else {
+            track.style.transition = '';
+            track.style.transform = `translateX(-${offset}px)`;
+        }
     }
 
-    nextBtn.addEventListener('click', () => {
-        const visible = getVisibleCards();
-        const maxIndex = totalCards - visible;
-
-        if (currentIndex < maxIndex) {
-            currentIndex++;
-        } else {
-            // Если дошли до конца — перепрыгиваем в начало
-            currentIndex = 0;
-            track.style.transition = 'none';
-            updateCarousel();
-            // Форсируем перерисовку
-            void track.offsetHeight;
-            track.style.transition = 'transform 0.5s ease';
-            return;
-        }
+    function next() {
+        if (isAnimating) return;
+        isAnimating = true;
+        currentIndex++;
         updateCarousel();
+        resetAutoplay();
+    }
+
+    function prev() {
+        if (isAnimating) return;
+        isAnimating = true;
+        currentIndex--;
+        updateCarousel();
+        resetAutoplay();
+    }
+
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+
+    // Телепорт после анимации
+    track.addEventListener('transitionend', () => {
+        isAnimating = false;
+
+        if (currentIndex >= totalCards + cloneCount) {
+            currentIndex -= totalCards;
+            updateCarousel(false);
+        }
+
+        if (currentIndex < cloneCount) {
+            currentIndex += totalCards;
+            updateCarousel(false);
+        }
     });
 
-    prevBtn.addEventListener('click', () => {
-        if (currentIndex > 0) {
-            currentIndex--;
-        } else {
-            // Если в начале — перепрыгиваем в конец
-            const visible = getVisibleCards();
-            currentIndex = totalCards - visible;
-            track.style.transition = 'none';
-            updateCarousel();
-            void track.offsetHeight;
-            track.style.transition = 'transform 0.5s ease';
-            return;
-        }
-        updateCarousel();
+    // Ресайз без анимации
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => updateCarousel(false), 100);
     });
 
-    window.addEventListener('resize', updateCarousel);
-    updateCarousel();
+    // ===== СВАЙП НА МОБИЛЬНЫХ =====
+    let startX = 0;
+    let startY = 0;
+    let isSwiping = false;
+
+    track.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        isSwiping = true;
+    }, { passive: true });
+
+    track.addEventListener('touchend', (e) => {
+        if (!isSwiping) return;
+        isSwiping = false;
+
+        const endX = e.changedTouches[0].clientX;
+        const endY = e.changedTouches[0].clientY;
+        const diffX = startX - endX;
+        const diffY = startY - endY;
+
+        if (Math.abs(diffX) < Math.abs(diffY)) return;
+        if (Math.abs(diffX) < 50) return;
+
+        if (diffX > 0) next();
+        else prev();
+    }, { passive: true });
+
+    // ===== АВТОПРОКРУТКА =====
+    const AUTOPLAY_DELAY = 3000;
+    let autoplayTimer = null;
+
+    function startAutoplay() {
+        stopAutoplay();
+        autoplayTimer = setInterval(next, AUTOPLAY_DELAY);
+    }
+
+    function stopAutoplay() {
+        if (autoplayTimer) {
+            clearInterval(autoplayTimer);
+            autoplayTimer = null;
+        }
+    }
+
+    function resetAutoplay() {
+        stopAutoplay();
+        startAutoplay();
+    }
+
+    // Пауза при наведении мыши
+    track.addEventListener('mouseenter', stopAutoplay);
+    track.addEventListener('mouseleave', startAutoplay);
+
+    // Пауза когда вкладка неактивна
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAutoplay();
+        else startAutoplay();
+    });
+
+    // Пауза при касании на мобильных
+    track.addEventListener('touchstart', stopAutoplay, { passive: true });
+    track.addEventListener('touchend', startAutoplay, { passive: true });
+
+    // Старт
+    updateCarousel(false);
+    startAutoplay();
 </script>
 </body>
 </html>
