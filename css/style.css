@@ -11,7 +11,7 @@
 }
 
 .container {
-    max-width: 1200px;
+    max-width: 1500px;
     margin: 0 auto;
     padding: 0 20px;
 }
@@ -160,19 +160,20 @@ nav a.active::after {
     position: relative;
     padding-left: 20px;
     margin-bottom: 40px;
+    text-align: center;
 }
 
-.carousel-header h2::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 5px;
-    height: 30px;
-    background: #d9a13b;
-    border-radius: 3px;
-}
+/*.carousel-header h2::before {*/
+/*    content: '';*/
+/*    position: absolute;*/
+/*    left: 0;*/
+/*    top: 50%;*/
+/*    transform: translateY(-50%);*/
+/*    width: 5px;*/
+/*    height: 30px;*/
+/*    background: #d9a13b;*/
+/*    border-radius: 3px;*/
+/*}*/
 
 /* ===== КОНТЕЙНЕР КАРУСЕЛИ С КНОПКАМИ ===== */
 .carousel-container {
@@ -270,7 +271,7 @@ nav a.active::after {
 }
 
 .food-card .card-content .price {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: bold;
     color: #d9a13b;
 }
