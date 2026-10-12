@@ -1,342 +1,62 @@
 @import url('https://fonts.googleapis.com/css2?family=A Dripping Marker&family=MARSNEVENEKSK&display=swap');
+.calibri-text { font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif; }
 
-.calibri-text {
-    font-family: Calibri, "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+.container { max-width: 1500px; margin: 0 auto; padding: 0 20px; }
 
-.container {
-    max-width: 1500px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
+header { background: #090909; padding: 42px 0; }
+header .container { display: flex; justify-content: space-between; align-items: center; }
 
-header {
-    background: #090909;
-    padding: 42px 0;
-}
+.logo { color: #f39c12; font-weight: bold; font-family: 'A Dripping Marker', cursive; font-size: 32px; }
 
-header .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+nav { margin-left: auto; margin-right: 40px; }
+nav ul { list-style: none; display: flex; gap: 30px; }
+nav a { color: white; text-decoration: none; font-size: 18px; position: relative; padding-bottom: 5px; font-family: 'Calibri', sans-serif; }
+nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 2px; background: #f39c12; transition: width 0.3s ease; }
+nav a:hover::after { width: 100%; }
+nav a.active::after { width: 100%; }
 
-.logo {
-    color: #f39c12;
-    font-weight: bold;
-    font-family: 'A Dripping Marker', cursive;
-    font-size: 32px;
-}
+.btn-order { background: #f39c12; color: black; margin-left: 10px; padding: 10px 25px; border-radius: 30px; text-decoration: none; font-size: 16px; font-weight: bold; transition: all 0.3s ease; display: inline-block; border: 2px solid transparent; font-family: 'Calibri', sans-serif; }
+.btn-order:hover { background: #090909; color: white; border-color: #f39c12; }
 
-nav {
-    margin-left: auto;
-    margin-right: 40px;
-}
-
-nav ul {
-    list-style: none;
-    display: flex;
-    gap: 30px;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 18px;
-    position: relative;
-    padding-bottom: 5px;
-    font-family: 'Calibri', sans-serif;
-}
-
-nav a::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: #f39c12;
-    transition: width 0.3s ease;
-}
-
-nav a:hover::after {
-    width: 100%;
-}
-
-nav a.active::after {
-    width: 100%;
-}
-
-.btn-order {
-    background: #f39c12;
-    color: black;
-    margin-left: 10px;
-    padding: 10px 25px;
-    border-radius: 30px;
-    text-decoration: none;
-    font-size: 16px;
-    font-weight: bold;
-    transition: all 0.3s ease;
-    display: inline-block;
-    border: 2px solid transparent;
-    font-family: 'Calibri', sans-serif;
-}
-
-.btn-order:hover {
-    background: #090909;
-    color: white;
-    border-color: #f39c12;
-}
-
-.hero {
-    height: calc(100vh - 120px);
-    background-image: url('../images/jens_falafel.jpg');
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    position: relative;
-    border-top: 1px solid #f39c12;
-}
-
-.hero::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 40%;
-    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
-    z-index: 1;
-}
-
-.hero .container {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: flex-start;
-    position: relative;
-    z-index: 2;
-}
-
-.hero-content {
-    margin-top: 150px;
-    padding-left: 0px;
-}
-
-.hero-content h1 {
-    color: white;
-    text-shadow: 2px 2px 15px rgba(0,0,0,0.8);
-    margin-bottom: 15px;
-    font-family: 'A Dripping Marker', cursive;
-    font-size: 80px;
-}
-
-.hero-content p {
-    color: white;
-    font-size: 35px;
-    text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
-    margin-bottom: 10px;
-    font-family: 'A Dripping Marker', cursive;
-}
+.hero { height: calc(100vh - 120px); background-image: url('../images/jens_falafel.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat; position: relative; border-top: 1px solid #f39c12; }
+.hero::before { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 40%; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); z-index: 1; }
+.hero .container { width: 100%; height: 100%; display: flex; align-items: flex-start; position: relative; z-index: 2; }
+.hero-content { margin-top: 150px; padding-left: 0px; }
+.hero-content h1 { color: white; text-shadow: 2px 2px 15px rgba(0,0,0,0.8); margin-bottom: 15px; font-family: 'A Dripping Marker', cursive; font-size: 80px; }
+.hero-content p { color: white; font-size: 35px; text-shadow: 2px 2px 10px rgba(0,0,0,0.8); margin-bottom: 10px; font-family: 'A Dripping Marker', cursive; }
 
 /*carousel section*/
-.carousel-section {
-    background: #efe7da;
-    padding: 60px 0;
-    /*margin-top: 30px;*/
-    width: 100%;
-    position: relative;
-}
+.carousel-section { background: #efe7da; padding: 60px 0; width: 100%; position: relative; }
+.carousel-header h2 { font-size: 32px; color: #1e2b2c; position: relative; padding-left: 20px; margin-bottom: 40px; text-align: center; }
+.carousel-container { position: relative; display: flex; align-items: center; gap: 0; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 50px; height: 50px; border: none; background: white; border-radius: 50%; font-size: 24px; cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.1); transition: 0.3s; display: flex; align-items: center; justify-content: center; z-index: 10; color: #1e2b2c; }
+.carousel-btn:hover { background: #d9a13b; color: white; box-shadow: 0 4px 25px rgba(217, 161, 59, 0.3);}
+.carousel-btn:active { transform: translateY(-50%) scale(0.95); }
+.carousel-wrapper { overflow: hidden; width: 100%; padding: 5px 0; }
+.carousel-track { display: flex; gap: 20px; transition: transform 1s ease; }
 
-.carousel-header h2 {
-    font-size: 32px;
-    color: #1e2b2c;
-    position: relative;
-    padding-left: 20px;
-    margin-bottom: 40px;
-    text-align: center;
-}
+#prevBtn { left: -25px; }
+#nextBtn { right: -25px; }
 
-/*.carousel-header h2::before {*/
-/*    content: '';*/
-/*    position: absolute;*/
-/*    left: 0;*/
-/*    top: 50%;*/
-/*    transform: translateY(-50%);*/
-/*    width: 5px;*/
-/*    height: 30px;*/
-/*    background: #d9a13b;*/
-/*    border-radius: 3px;*/
-/*}*/
+/* cards av meny */
+.food-card { flex: 0 0 calc(20% - 16px); min-width: 200px; background: #faf8f5; border-radius: 30px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer; }
+.food-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+.food-card img { width: 100%; height: 200px; object-fit: cover; display: block; background: #e8e0d6; }
+.food-card .card-content { padding: 15px 18px 20px; }
+.food-card .card-content h3 { font-size: 21px; color: #1e2b2c; margin-bottom: 5px; }
+.food-card .card-content .price { font-size: 20px; font-weight: bold; color: #d9a13b; }
+.food-card .card-content .tag { display: inline-block; background: #d9a13b; color: white; font-size: 12px; padding: 2px 12px; border-radius: 20px; margin-top: 8px; }
 
-/* ===== КОНТЕЙНЕР КАРУСЕЛИ С КНОПКАМИ ===== */
-.carousel-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 0;
-}
+/* adaptiv */
+@media (max-width: 1024px) {  .food-card { flex: 0 0 calc(25% - 15px); }  }
+@media (max-width: 768px) {  .food-card { flex: 0 0 calc(33.33% - 14px); }
+    .carousel-header h2 { font-size: 24px; }
+    #prevBtn { left: -15px; width: 40px; height: 40px; font-size: 18px; }
+    #nextBtn { right: -15px; width: 40px; height: 40px; font-size: 18px;}  }
 
-/* ===== КНОПКИ ПО КРАЯМ ===== */
-.carousel-btn {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 50px;
-    height: 50px;
-    border: none;
-    background: white;
-    border-radius: 50%;
-    font-size: 24px;
-    cursor: pointer;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
-    transition: 0.3s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 10;
-    color: #1e2b2c;
-}
-
-.carousel-btn:hover {
-    background: #d9a13b;
-    color: white;
-    box-shadow: 0 4px 25px rgba(217, 161, 59, 0.3);
-}
-
-.carousel-btn:active {
-    transform: translateY(-50%) scale(0.95);
-}
-
-#prevBtn {
-    left: -25px;
-}
-
-#nextBtn {
-    right: -25px;
-}
-
-/*carousel*/
-.carousel-wrapper {
-    overflow: hidden;
-    width: 100%;
-    padding: 5px 0;
-}
-
-.carousel-track {
-    display: flex;
-    gap: 20px;
-    transition: transform 0.5s ease;
-}
-
-/* ===== КАРТОЧКА БЛЮДА ===== */
-.food-card {
-    flex: 0 0 calc(20% - 16px);
-    min-width: 200px;
-    background: #faf8f5;
-    border-radius: 30px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    transition: 0.3s;
-    cursor: pointer;
-}
-
-.food-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-}
-
-.food-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    display: block;
-    background: #e8e0d6;
-}
-
-.food-card .card-content {
-    padding: 15px 18px 20px;
-}
-
-.food-card .card-content h3 {
-    font-size: 18px;
-    color: #1e2b2c;
-    margin-bottom: 5px;
-}
-
-.food-card .card-content .price {
-    font-size: 18px;
-    font-weight: bold;
-    color: #d9a13b;
-}
-
-.food-card .card-content .tag {
-    display: inline-block;
-    background: #d9a13b;
-    color: white;
-    font-size: 12px;
-    padding: 2px 12px;
-    border-radius: 20px;
-    margin-top: 8px;
-}
-
-/* ===== АДАПТИВ ===== */
-@media (max-width: 1024px) {
-    .food-card {
-        flex: 0 0 calc(25% - 15px);
-    }
-}
-
-@media (max-width: 768px) {
-    .food-card {
-        flex: 0 0 calc(33.33% - 14px);
-    }
-
-    .carousel-header h2 {
-        font-size: 24px;
-    }
-
-    #prevBtn {
-        left: -15px;
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
-    }
-
-    #nextBtn {
-        right: -15px;
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
-    }
-}
-
-@media (max-width: 500px) {
-    .food-card {
-        flex: 0 0 calc(50% - 10px);
-    }
-
-    .food-card img {
-        height: 150px;
-    }
-
-    #prevBtn {
-        left: -10px;
-        width: 35px;
-        height: 35px;
-        font-size: 16px;
-    }
-
-    #nextBtn {
-        right: -10px;
-        width: 35px;
-        height: 35px;
-        font-size: 16px;
-    }
-}
+@media (max-width: 500px) {  .food-card { flex: 0 0 calc(50% - 10px); }
+    .food-card img { height: 150px; }
+    #prevBtn { left: -10px; width: 35px; height: 35px; font-size: 16px; }
+    #nextBtn { right: -10px; width: 35px; height: 35px; font-size: 16px; }  }
