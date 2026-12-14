@@ -1,407 +1,74 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="no">
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/style.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Kontakt - Jens Falafel</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt – Jens Falafel</title>
+<meta name="description" content="Kontakt Jens Falafel: send oss en melding, finn adresse og åpningstider.">
+<meta property="og:title" content="Kontakt – Jens Falafel">
+<meta property="og:description" content="Kontakt Jens Falafel: send oss en melding, finn adresse og åpningstider.">
+<meta property="og:image" content="images/web/falafel_header.jpg">
+<meta name="theme-color" content="#1e2b2c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<header>
-    <div class="container">
-        <div class="logo">Jens Falafel</div>
-        <nav>
-            <ul>
-                <li><a href="index.html">Hjem</a></li>
-                <li><a href="meny.html">Meny</a></li>
-                <li><a href="#">Om Oss</a></li>
-                <li><a href="kontakt.html" class="active">Kontakt</a></li>
-                <li><a href="#">Log inn</a></li>
-            </ul>
-        </nav>
-        <a href="meny.html" class="btn-order">Bestille nå</a>
-    </div>
-</header>
-
+<header class="header"><div class="wrap">
+  <a class="logo" href="index.html">🧆 Jens <span>Falafel</span></a>
+  <nav class="nav" id="nav"><a href="index.html">Hjem</a><a href="meny.html">Meny</a><a href="om-oss.html">Om oss</a><a href="kontakt.html" aria-current="page">Kontakt</a></nav>
+  <button class="cart-btn" data-open-cart aria-label="Åpne handlekurv">🛒 <span class="label">Kurv</span> <span class="cart-count" hidden>0</span></button>
+  <button class="burger" aria-label="Meny" aria-expanded="false" aria-controls="nav">☰</button>
+</div></header>
 <main>
-    <section class="page-section">
-        <div class="container">
-            <h2 class="page-title calibri-text">Kontakt oss</h2>
 
-            <form class="contact-form calibri-text" id="contactForm">
-                <label>Navn
-                    <input type="text" name="name" required autocomplete="name">
-                </label>
-                <label>E-post
-                    <input type="email" name="email" required autocomplete="email">
-                </label>
-                <label>Melding
-                    <textarea name="message" required></textarea>
-                </label>
+<section class="page-hero"><div class="wrap"><p class="eyebrow">Vi svarer raskt</p><h1>Kontakt oss</h1><p>Spørsmål, catering eller ros? Skriv til oss.</p></div></section>
+<section class="section"><div class="wrap contact-grid">
+  <div class="panel reveal">
+    <form id="contact-form" class="form">
+      <div class="row"><label>Navn<input name="navn" required autocomplete="name"></label><label>E-post<input name="epost" type="email" required autocomplete="email"></label></div>
+      <label>Emne<select name="emne"><option>Generelt</option><option>Catering</option><option>Tilbakemelding</option></select></label>
+      <label>Melding<textarea name="melding" rows="6" required></textarea></label>
+      <button class="btn" type="submit">Send melding</button>
+      <p class="form-status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div style="display:grid;gap:1.5rem">
+    <div class="panel reveal"><h3 style="margin-bottom:.6rem">🕒 Åpningstider <span class="status" id="open-now"></span></h3><ul class="hours"><li><span>Man–tors</span><b>11–22</b></li><li><span>Fre–lør</span><b>11–24</b></li><li><span>Søndag</span><b>13–21</b></li></ul>
+      <p style="margin-top:1rem">📍 Grønlandsleiret 12, 0190 Oslo<br>✉️ <a href="mailto:hei@jensfalafel.no">hei@jensfalafel.no</a></p></div>
+    <iframe class="map" title="Kart: Jens Falafel" loading="lazy" src="https://maps.google.com/maps?q=Gr%C3%B8nlandsleiret%2012%2C%20Oslo&z=15&output=embed"></iframe>
+  </div>
+</div></section>
 
-                <!-- honeypot mot spam: skal være tom -->
-                <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-                <button type="submit" class="btn-order">Send melding</button>
-                <div class="form-status" id="formStatus" role="status"></div>
-            </form>
-        </div>
-    </section>
 </main>
+<footer class="footer"><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="index.html">🧆 Jens <span>Falafel</span></a><p>Oslos beste falafel siden 1998. Laget fra bunnen av hver dag.</p></div>
+    <div><h4>Besøk oss</h4><p>Grønlandsleiret 12, 0190 Oslo</p><p><a href="mailto:hei@jensfalafel.no">hei@jensfalafel.no</a></p></div>
+    <div><h4>Åpningstider</h4><ul class="hours"><li><span>Man–tors</span><b>11–22</b></li><li><span>Fre–lør</span><b>11–24</b></li><li><span>Søndag</span><b>13–21</b></li></ul></div>
+  </div>
+  <div class="copy"><span>© <span data-year>2026</span> Jens Falafel</span><span>Laget av <a href="https://github.com/mishacek0">mishacek0</a></span></div>
+</div></footer>
 
-<footer>
-    <div class="container">
-        <p>&copy; 2026 Jens Falafel</p>
+<aside class="cart" id="cart" aria-label="Handlekurv">
+  <div class="cart-backdrop" data-close-cart></div>
+  <div class="cart-panel">
+    <div class="cart-head"><h2>Din kurv</h2><button class="icon-btn" data-close-cart aria-label="Lukk">✕</button></div>
+    <div class="cart-body"><ul id="cart-items"></ul></div>
+    <div class="cart-foot">
+      <div class="total"><span>Totalt</span><span id="cart-total">0 kr</span></div>
+      <form id="checkout" class="form" hidden>
+        <div class="row"><label>Navn<input name="navn" required autocomplete="name"></label>
+        <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" pattern="[0-9 +]{8,15}"></label></div>
+        <label>Henting<select name="henting"><option>Så snart som mulig</option><option>Om 30 min</option><option>Om 1 time</option></select></label>
+        <button class="btn" type="submit">Bestill for henting</button>
+        <p class="form-status" aria-live="polite"></p>
+      </form>
     </div>
-</footer>
-
-<script>
-(function () {
-    'use strict';
-
-    // ===== НАСТРОЙКИ =====
-    // Сюда вставь адрес своей формы из Formspree (https://formspree.io), он используется и в корзине, и на странице Kontakt
-    const CONFIG = { formEndpoint: 'https://formspree.io/f/YOUR_FORM_ID' };
-    window.JENS_CONFIG = CONFIG;
-
-    const STORAGE_KEY = 'jens_cart';
-    const MAX_QTY = 99;
-
-    let cart = loadCart();
-    let justOrdered = false;
-    const ui = {};
-
-    // ===== ХРАНИЛИЩЕ =====
-    function loadCart() {
-        try {
-            const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
-            if (!Array.isArray(data)) return [];
-            return data
-                .filter(i => i && typeof i.id === 'string' && Number.isFinite(i.price) && Number.isInteger(i.qty) && i.qty > 0)
-                .map(i => ({ ...i, qty: Math.min(i.qty, MAX_QTY) }));
-        } catch (e) {
-            return [];
-        }
-    }
-
-    function saveCart() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); } catch (e) { /* хранилище недоступно */ }
-    }
-
-    // ===== ХЕЛПЕРЫ =====
-    const fmt = n => n + ' kr';
-    const totalPrice = () => cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-    const totalCount = () => cart.reduce((sum, i) => sum + i.qty, 0);
-
-    function el(tag, className, text) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined) node.textContent = text;
-        return node;
-    }
-
-    // Читаем данные блюда прямо из карточки .food-card
-    // Если в карточке несколько цен (например, обычная и "tilbud"), берём самую низкую
-    function readCard(card) {
-        const nameEl = card.querySelector('h3');
-        if (!nameEl) return null;
-        const prices = [...card.querySelectorAll('.price')]
-            .map(p => parseInt((p.textContent.match(/\d+/) || [])[0], 10))
-            .filter(n => Number.isFinite(n));
-        if (!prices.length) return null;
-        const img = card.querySelector('img');
-        const name = nameEl.textContent.trim();
-        return { id: name, name: name, price: Math.min(...prices), img: img ? img.getAttribute('src') : '' };
-    }
-
-    // ===== ОПЕРАЦИИ С КОРЗИНОЙ =====
-    function addItem(item) {
-        justOrdered = false;
-        const found = cart.find(i => i.id === item.id);
-        if (found) found.qty = Math.min(MAX_QTY, found.qty + 1);
-        else cart.push({ ...item, qty: 1 });
-        update();
-    }
-
-    function changeQty(id, delta) {
-        const item = cart.find(i => i.id === id);
-        if (!item) return;
-        item.qty = Math.max(1, Math.min(MAX_QTY, item.qty + delta));
-        update();
-    }
-
-    function removeItem(id) {
-        cart = cart.filter(i => i.id !== id);
-        update();
-    }
-
-    function update() {
-        saveCart();
-        render();
-    }
-
-    // ===== ОТРИСОВКА =====
-    function render() {
-        const count = totalCount();
-        ui.badge.textContent = count;
-        ui.badge.classList.toggle('empty', count === 0);
-        ui.items.textContent = '';
-
-        if (!cart.length) {
-            ui.items.appendChild(el('div', 'cart-empty', justOrdered ? 'Takk! Bestillingen din er sendt.' : 'Handlekurven er tom'));
-            ui.footer.hidden = true;
-            return;
-        }
-
-        ui.footer.hidden = false;
-
-        cart.forEach(item => {
-            const row = el('div', 'cart-item');
-
-            if (item.img) {
-                const img = el('img');
-                img.src = item.img;
-                img.alt = item.name;
-                row.appendChild(img);
-            }
-
-            const info = el('div', 'cart-item-info');
-            info.appendChild(el('div', 'cart-item-name', item.name));
-            info.appendChild(el('div', 'cart-item-price', fmt(item.price * item.qty)));
-
-            const qty = el('div', 'cart-qty');
-
-            const minus = el('button', '', '−');
-            minus.type = 'button';
-            minus.setAttribute('aria-label', 'Færre');
-            minus.disabled = item.qty <= 1;
-            minus.addEventListener('click', () => changeQty(item.id, -1));
-
-            const num = el('span', '', String(item.qty));
-
-            const plus = el('button', '', '+');
-            plus.type = 'button';
-            plus.setAttribute('aria-label', 'Flere');
-            plus.disabled = item.qty >= MAX_QTY;
-            plus.addEventListener('click', () => changeQty(item.id, 1));
-
-            qty.append(minus, num, plus);
-            info.appendChild(qty);
-
-            const del = el('button', 'cart-remove', '×');
-            del.type = 'button';
-            del.setAttribute('aria-label', 'Fjern ' + item.name);
-            del.addEventListener('click', () => removeItem(item.id));
-
-            row.append(info, del);
-            ui.items.appendChild(row);
-        });
-
-        ui.total.textContent = fmt(totalPrice());
-    }
-
-    // ===== ВИДЖЕТ КОРЗИНЫ =====
-    function buildWidget() {
-        ui.toggle = el('button', 'cart-toggle', '🛒');
-        ui.toggle.type = 'button';
-        ui.toggle.setAttribute('aria-label', 'Åpne handlekurv');
-        ui.badge = el('span', 'cart-badge empty', '0');
-        ui.toggle.appendChild(ui.badge);
-
-        ui.overlay = el('div', 'cart-overlay');
-
-        ui.panel = el('aside', 'cart-panel');
-        ui.panel.innerHTML =
-            '<div class="cart-head"><h3>Handlekurv</h3><button type="button" class="cart-close" aria-label="Lukk">&times;</button></div>' +
-            '<div class="cart-items"></div>' +
-            '<div class="cart-footer" hidden>' +
-                '<div class="cart-total"><span>Totalt</span><span class="cart-total-value">0 kr</span></div>' +
-                '<input type="text" class="cart-input" id="cartName" placeholder="Navn" autocomplete="name">' +
-                '<input type="tel" class="cart-input" id="cartPhone" placeholder="Telefon" autocomplete="tel">' +
-                '<button type="button" class="cart-order">Bestille</button>' +
-                '<div class="cart-status" role="status"></div>' +
-            '</div>';
-
-        document.body.append(ui.toggle, ui.overlay, ui.panel);
-
-        ui.items = ui.panel.querySelector('.cart-items');
-        ui.footer = ui.panel.querySelector('.cart-footer');
-        ui.total = ui.panel.querySelector('.cart-total-value');
-        ui.name = ui.panel.querySelector('#cartName');
-        ui.phone = ui.panel.querySelector('#cartPhone');
-        ui.orderBtn = ui.panel.querySelector('.cart-order');
-        ui.status = ui.panel.querySelector('.cart-status');
-
-        ui.toggle.addEventListener('click', openCart);
-        ui.overlay.addEventListener('click', closeCart);
-        ui.panel.querySelector('.cart-close').addEventListener('click', closeCart);
-        ui.orderBtn.addEventListener('click', submitOrder);
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
-    }
-
-    function openCart() {
-        ui.panel.classList.add('open');
-        ui.overlay.classList.add('open');
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeCart() {
-        ui.panel.classList.remove('open');
-        ui.overlay.classList.remove('open');
-        document.body.style.overflow = '';
-    }
-
-    // ===== КНОПКИ "LEGG I KURV" НА КАРТОЧКАХ =====
-    function injectButtons() {
-        document.querySelectorAll('.food-card .card-content').forEach(content => {
-            if (content.querySelector('.add-to-cart')) return;
-            const btn = el('button', 'add-to-cart', 'Legg i kurv');
-            btn.type = 'button';
-            content.appendChild(btn);
-        });
-    }
-
-    document.addEventListener('click', e => {
-        const btn = e.target.closest('.add-to-cart');
-        if (!btn) return;
-        const card = btn.closest('.food-card');
-        const item = card && readCard(card);
-        if (!item) return;
-
-        addItem(item);
-
-        clearTimeout(btn._timer);
-        btn.classList.add('added');
-        btn.textContent = 'Lagt til ✓';
-        btn._timer = setTimeout(() => {
-            btn.classList.remove('added');
-            btn.textContent = 'Legg i kurv';
-        }, 900);
-    });
-
-    // ===== ОТПРАВКА ЗАКАЗА НА ПОЧТУ =====
-    function setStatus(text) {
-        ui.status.textContent = text;
-    }
-
-    async function submitOrder() {
-        setStatus('');
-        if (!cart.length) return;
-
-        const name = ui.name.value.trim();
-        const phone = ui.phone.value.trim();
-
-        if (!name || !phone) {
-            setStatus('Fyll inn navn og telefon.');
-            return;
-        }
-
-        if (CONFIG.formEndpoint.includes('YOUR_FORM_ID')) {
-            setStatus('Skjemaet er ikke satt opp ennå (se formEndpoint i koden).');
-            return;
-        }
-
-        ui.orderBtn.disabled = true;
-        ui.orderBtn.textContent = 'Sender...';
-
-        const lines = cart.map(i => i.qty + ' x ' + i.name + ' - ' + fmt(i.price * i.qty)).join('\n');
-
-        try {
-            const res = await fetch(CONFIG.formEndpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({
-                    _subject: 'Ny bestilling - Jens Falafel',
-                    navn: name,
-                    telefon: phone,
-                    bestilling: lines,
-                    total: fmt(totalPrice())
-                })
-            });
-
-            if (!res.ok) throw new Error('Request failed');
-
-            cart = [];
-            justOrdered = true;
-            ui.name.value = '';
-            ui.phone.value = '';
-            update();
-        } catch (err) {
-            setStatus('Kunne ikke sende bestillingen. Prøv igjen.');
-        } finally {
-            ui.orderBtn.disabled = false;
-            ui.orderBtn.textContent = 'Bestille';
-        }
-    }
-
-    // ===== СТАРТ =====
-    function init() {
-        buildWidget();
-        injectButtons();
-        render();
-
-        // синхронизация между вкладками
-        window.addEventListener('storage', e => {
-            if (e.key === STORAGE_KEY) {
-                cart = loadCart();
-                render();
-            }
-        });
-    }
-
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-    else init();
-})();
-</script>
-<script>
-    const form = document.getElementById('contactForm');
-    const statusEl = document.getElementById('formStatus');
-    const submitBtn = form.querySelector('button[type="submit"]');
-
-    function setStatus(text, type) {
-        statusEl.textContent = text;
-        statusEl.className = 'form-status' + (type ? ' ' + type : '');
-    }
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        setStatus('');
-
-        const data = Object.fromEntries(new FormData(form));
-
-        // honeypot: боты заполняют скрытое поле — молча выходим
-        if (data._gotcha) return;
-        delete data._gotcha;
-
-        const endpoint = window.JENS_CONFIG.formEndpoint;
-        if (endpoint.includes('YOUR_FORM_ID')) {
-            setStatus('Skjemaet er ikke satt opp ennå (se formEndpoint i koden).', 'error');
-            return;
-        }
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Sender...';
-
-        try {
-            const res = await fetch(endpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({ _subject: 'Ny melding fra nettsiden - Jens Falafel', ...data })
-            });
-
-            if (!res.ok) throw new Error('Request failed');
-
-            form.reset();
-            setStatus('Takk! Meldingen din er sendt.', 'ok');
-        } catch (err) {
-            setStatus('Kunne ikke sende meldingen. Prøv igjen.', 'error');
-        } finally {
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Send melding';
-        }
-    });
-</script>
+  </div>
+</aside>
+<script src="js/menu.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
