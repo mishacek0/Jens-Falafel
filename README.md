@@ -1,12 +1,11 @@
 # Jens Falafel
 
-Nettside for en falafelrestaurant i Oslo (HTML, CSS og vanilla JavaScript).
+Nettside for en falafelbar på Grønland i Oslo: forside, meny med filter og søk, handlekurv med bestilling for henting, Om oss og Kontakt.
 
-**Live:** https://mishacek0.github.io/Jens-Falafel/
+Live: https://mishacek0.github.io/Jens-Falafel/
 
-- Meny med filter etter kategori (data i `js/menu.js`)
-- Handlekurv som lagres i nettleseren (localStorage) og bestilling for henting
-- Kontaktskjema, åpningstider med «Åpent nå», kart
-- Responsiv for mobil, animasjoner, tilgjengelighet (ARIA)
+- Retter, priser og åpningstider: `js/menu.js`
+- Design: `css/style.css` (farger øverst i `:root`)
+- Skjemaer sender til Formspree når `FORMSPREE_ID` er satt i `js/menu.js`
 
-Skjemaene sender via [Formspree](https://formspree.io): sett `FORMSPREE_ID` i `js/menu.js`. Uten ID kjører de i demo-modus.
+Ren HTML, CSS og JavaScript, ingen byggesteg.

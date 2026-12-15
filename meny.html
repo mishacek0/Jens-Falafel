@@ -4,59 +4,86 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meny – Jens Falafel</title>
-<meta name="description" content="Hele menyen til Jens Falafel: falafel, wraps, småretter, desserter og drikke. Bestill for henting.">
+<meta name="description" content="Hele menyen til Jens Falafel: falafel, wraps, småretter, dessert og drikke. Bestill for henting.">
+<meta name="theme-color" content="#1E4433">
 <meta property="og:title" content="Meny – Jens Falafel">
-<meta property="og:description" content="Hele menyen til Jens Falafel: falafel, wraps, småretter, desserter og drikke. Bestill for henting.">
+<meta property="og:description" content="Hele menyen til Jens Falafel: falafel, wraps, småretter, dessert og drikke. Bestill for henting.">
 <meta property="og:image" content="images/web/jens_falafel.jpg">
-<meta name="theme-color" content="#1e2b2c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23f39c12'/><text x='50' y='68' font-size='56' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'>J</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='19' fill='%231E4433'/><circle cx='20' cy='20' r='11' fill='%23E3A33A'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="header"><div class="wrap">
-  <a class="logo" href="index.html">Jens <span>Falafel</span></a>
-  <nav class="nav" id="nav"><a href="index.html">Hjem</a><a href="meny.html" aria-current="page">Meny</a><a href="om-oss.html">Om oss</a><a href="kontakt.html">Kontakt</a></nav>
-  <button class="cart-btn" data-open-cart aria-label="Åpne handlekurv"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 7H6"/></svg> <span class="label">Kurv</span> <span class="cart-count" hidden>0</span></button>
-  <button class="burger" aria-label="Meny" aria-expanded="false" aria-controls="nav">☰</button>
-</div></header>
-<main>
-
-<section class="page-hero"><div class="wrap"><p class="eyebrow">Bestill for henting</p><h1>Vår meny</h1><p>Velg retter, legg dem i kurven og hent dem ferdige hos oss.</p></div></section>
-<section class="section" style="padding-top:1.5rem"><div class="wrap">
-  <div class="chips" id="filters" role="toolbar" aria-label="Kategorier"></div>
-  <div class="grid" id="menu-grid"></div>
-  <p class="lead" style="margin-top:2rem">Allergier? Spør oss gjerne – vi hjelper deg å velge.</p>
-</div></section>
-
-</main>
-<footer class="footer"><div class="wrap">
-  <div class="cols">
-    <div><a class="logo" href="index.html">Jens <span>Falafel</span></a><p>Oslos beste falafel siden 1998. Laget fra bunnen av hver dag.</p></div>
-    <div><h4>Besøk oss</h4><p>Grønlandsleiret 12, 0190 Oslo</p><p><a href="mailto:hei@jensfalafel.no">hei@jensfalafel.no</a></p></div>
-    <div><h4>Åpningstider</h4><ul class="hours"><li><span>Man–tors</span><b>11–22</b></li><li><span>Fre–lør</span><b>11–24</b></li><li><span>Søndag</span><b>13–21</b></li></ul></div>
+<a class="sr-only" href="#main">Hopp til innhold</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="index.html" aria-label="Jens Falafel – til forsiden"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1E4433"/><circle cx="20" cy="20" r="11" fill="#E3A33A"/><circle cx="16" cy="17" r="1.8" fill="#1E4433"/><circle cx="23" cy="16" r="1.4" fill="#1E4433"/><circle cx="21" cy="23" r="1.8" fill="#1E4433"/><circle cx="15.5" cy="23.5" r="1.2" fill="#1E4433"/></svg><span>Jens <em>Falafel</em></span></a>
+    <nav class="nav" id="nav" aria-label="Hovedmeny"><a href="index.html">Hjem</a><a href="meny.html" aria-current="page">Meny</a><a href="om-oss.html">Om oss</a><a href="kontakt.html">Kontakt</a></nav>
+    <div class="header-actions">
+      <span class="status" data-status></span>
+      <button type="button" class="cart-btn" data-open-cart aria-label="Åpne handlekurven"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span class="count" data-cart-count hidden>0</span></button>
+      <button type="button" class="burger" aria-label="Meny" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
   </div>
-  <div class="copy"><span>© <span data-year>2026</span> Jens Falafel</span><span>Laget av <a href="https://github.com/mishacek0">mishacek0</a></span></div>
-</div></footer>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap">
+    <span class="eyebrow">Meny</span>
+    <h1>Alt fra disken vår</h1>
+    <p class="lead">Velg retter, legg dem i kurven og hent dem ferdige. Alt er vegetarisk, og priser er inkludert mva.</p>
+  </div>
+</section>
+<section class="section tight">
+  <div class="wrap">
+    <div class="toolbar">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Kategorier"></div>
+      <label class="search"><span class="sr-only">Søk i menyen</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="search" type="search" placeholder="Søk etter rett"></label>
+    </div>
+    <div class="grid" id="menu-grid" aria-live="polite"></div>
+    <p class="note">Allergier? Spør oss i kassen, så hjelper vi deg å velge.</p>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="index.html"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1E4433"/><circle cx="20" cy="20" r="11" fill="#E3A33A"/><circle cx="16" cy="17" r="1.8" fill="#1E4433"/><circle cx="23" cy="16" r="1.4" fill="#1E4433"/><circle cx="21" cy="23" r="1.8" fill="#1E4433"/><circle cx="15.5" cy="23.5" r="1.2" fill="#1E4433"/></svg><span>Jens Falafel</span></a><p>Sprø falafel laget fra bunnen av hver dag, på Grønland siden 1998.</p></div>
+      <div><h4>Sider</h4><ul><li><a href="index.html">Hjem</a></li><li><a href="meny.html">Meny</a></li><li><a href="om-oss.html">Om oss</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></div>
+      <div><h4>Besøk oss</h4><ul><li>Grønlandsleiret 12</li><li>0190 Oslo</li><li><a href="mailto:hei@jensfalafel.no">hei@jensfalafel.no</a></li></ul></div>
+      <div><h4>Åpent</h4><ul><li>Man–tors 11–22</li><li>Fre–lør 11–00</li><li>Søndag 13–21</li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>&copy; <span data-year>2026</span> Jens Falafel</span><span>Laget av <a href="https://github.com/mishacek0">mishacek0</a></span></div>
+  </div>
+</footer>
 
-<aside class="cart" id="cart" aria-label="Handlekurv">
-  <div class="cart-backdrop" data-close-cart></div>
-  <div class="cart-panel">
-    <div class="cart-head"><h2>Din kurv</h2><button class="icon-btn" data-close-cart aria-label="Lukk">✕</button></div>
-    <div class="cart-body"><ul id="cart-items"></ul></div>
-    <div class="cart-foot">
+<div class="overlay" data-close-cart></div>
+<aside class="drawer" id="cart" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+  <div class="drawer-head"><h3 id="cart-title">Din bestilling</h3><button type="button" class="icon-btn" data-close-cart aria-label="Lukk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div id="cart-main" class="drawer-main" style="display:contents">
+    <div class="drawer-body"><ul class="cart-list" id="cart-items"></ul></div>
+    <div class="drawer-foot">
       <div class="total"><span>Totalt</span><span id="cart-total">0 kr</span></div>
       <form id="checkout" class="form" hidden>
-        <div class="row"><label>Navn<input name="navn" required autocomplete="name"></label>
-        <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" pattern="[0-9 +]{8,15}"></label></div>
-        <label>Henting<select name="henting"><option>Så snart som mulig</option><option>Om 30 min</option><option>Om 1 time</option></select></label>
-        <button class="btn" type="submit">Bestill for henting</button>
-        <p class="form-status" aria-live="polite"></p>
+        <div class="two">
+          <label>Navn<input name="navn" required autocomplete="name"></label>
+          <label>Telefon<input name="telefon" type="tel" required autocomplete="tel" pattern="[0-9 +]{8,}"></label>
+        </div>
+        <label>Henting<select name="henting"><option>Så snart som mulig</option><option>Om 30 minutter</option><option>Om 1 time</option></select></label>
+        <button type="submit" class="btn btn-block">Bestill for henting</button>
       </form>
     </div>
   </div>
+  <div id="done" class="drawer-body done" hidden>
+    <span class="eyebrow">Bestilling mottatt</span>
+    <h3>Takk! Ordre <span id="done-nr"></span></h3>
+    <p>Maten er klar for henting <span id="done-time"></span> i Grønlandsleiret 12. Betal i kassen.</p>
+    <div class="btns" style="justify-content:center"><button type="button" class="btn btn-ghost" data-close-cart>Lukk</button></div>
+  </div>
 </aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><span></span><button type="button" data-open-cart>Se kurven</button></div>
 <script src="js/menu.js"></script>
 <script src="js/main.js"></script>
 </body>

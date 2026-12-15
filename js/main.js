@@ -1,142 +1,203 @@
 (() => {
+  document.documentElement.classList.add("js");
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const MENU = window.MENU || [], CATS = window.CATEGORIES || {}, HOURS = window.HOURS || {};
   const kr = n => n.toLocaleString("nb-NO") + " kr";
-  const IMG = "images/web/";
-  const byId = id => MENU.find(m => m.id === id);
-  const priceOf = m => m.offer ?? m.price;
+  const cost = d => d.offer ?? d.price;
+  const byId = id => MENU.find(d => d.id === id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const MINUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>';
+  const PLUS = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 
-  /* ---------- meny-nav ---------- */
-  const burger = $(".burger"), nav = $(".nav");
-  burger?.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
+  /* header + nav */
+  const header = $(".site-header");
+  const onScroll = () => header && header.classList.toggle("scrolled", scrollY > 8);
+  onScroll(); addEventListener("scroll", onScroll, { passive: true });
+  const burger = $(".burger");
+  burger && burger.addEventListener("click", () => {
+    const open = document.body.classList.toggle("nav-open");
     burger.setAttribute("aria-expanded", open);
   });
-  window.addEventListener("scroll", () => $(".header")?.classList.toggle("scrolled", scrollY > 10), { passive: true });
+  $$(".nav a").forEach(a => a.addEventListener("click", () => document.body.classList.remove("nav-open")));
+  $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
 
-  /* ---------- kort ---------- */
-  const card = m => `
-    <article class="card reveal">
-      <div class="card-img"><img src="${IMG + m.img}" alt="${m.name}" loading="lazy">
-        ${m.tag ? `<span class="tag tag-${m.tag.toLowerCase()}">${m.tag}</span>` : ""}</div>
-      <div class="card-body">
-        <div class="card-top"><h3>${m.name}</h3>
-          <div class="price">${m.offer ? `<s>${kr(m.price)}</s> ` : ""}<b>${kr(priceOf(m))}</b></div></div>
-        <p>${m.desc}</p>
-        <button class="btn btn-add" data-add="${m.id}">Legg i kurv <span>+</span></button>
+  /* open status + today's hours */
+  const fmt = h => (h === 24 ? "00" : String(h).padStart(2, "0")) + ":00";
+  function status() {
+    const d = new Date(), day = d.getDay(), h = d.getHours() + d.getMinutes() / 60;
+    const [o, c] = HOURS[day] || [0, 0];
+    if (h >= o && h < c) return { open: true, text: "Åpent nå · til " + fmt(c) };
+    if (h < o) return { open: false, text: "Stengt · åpner " + fmt(o) };
+    return { open: false, text: "Stengt · åpner i morgen " + fmt((HOURS[(day + 1) % 7] || [0])[0]) };
+  }
+  const st = status();
+  $$("[data-status]").forEach(el => { el.textContent = st.text; el.classList.toggle("is-open", st.open); });
+  const today = new Date().getDay();
+  $$("[data-days]").forEach(li => { if (li.dataset.days.split(",").map(Number).includes(today)) li.classList.add("today"); });
+
+  /* dish cards */
+  const card = d => `
+    <article class="dish" data-card="${d.id}">
+      <div class="dish-img"><img src="images/web/${d.img}" alt="${esc(d.name)}" loading="lazy" width="600" height="450">
+        ${d.tag ? `<span class="badge${d.offer || d.tag === "Sterk" ? " hot" : ""}">${esc(d.tag)}</span>` : ""}</div>
+      <div class="dish-body">
+        <div class="dish-top"><h3>${esc(d.name)}</h3>
+          <p class="price">${d.offer ? `<s>${kr(d.price)}</s>` : ""}${kr(cost(d))}</p></div>
+        <p class="desc">${esc(d.desc)}</p>
+        <div class="dish-actions">
+          <button type="button" class="btn btn-sm add-btn" data-add="${d.id}">Legg i kurven</button>
+          <div class="qty" hidden><button type="button" data-dec="${d.id}" aria-label="Fjern én">${MINUS}</button><span>0</span><button type="button" data-inc="${d.id}" aria-label="Legg til én">${PLUS}</button></div>
+        </div>
       </div>
     </article>`;
 
-  const popular = $("#popular");
-  if (popular) popular.innerHTML = ["klassisk", "wrap-humus", "sterk", "fries", "humus", "halva"].map(id => card(byId(id))).join("");
-
-  const grid = $("#menu-grid"), filters = $("#filters");
-  if (grid && filters) {
-    filters.innerHTML = Object.entries(CATEGORIES).map(([k, v], i) =>
-      `<button class="chip${i ? "" : " active"}" data-cat="${k}">${v}</button>`).join("");
-    const render = cat => {
-      grid.innerHTML = MENU.filter(m => cat === "alle" || m.cat === cat).map(card).join("");
-      observe();
-    };
-    filters.addEventListener("click", e => {
-      const b = e.target.closest(".chip"); if (!b) return;
-      $$(".chip", filters).forEach(c => c.classList.toggle("active", c === b));
-      render(b.dataset.cat);
-    });
-    render("alle");
-  }
-
-  /* ---------- karusell-piler ---------- */
-  $$("[data-scroll]").forEach(btn => btn.addEventListener("click", () => {
-    const t = $(btn.dataset.target);
-    t.scrollBy({ left: (btn.dataset.scroll === "next" ? 1 : -1) * t.clientWidth * 0.8, behavior: "smooth" });
+  const featured = $("#featured");
+  if (featured) featured.innerHTML = MENU.filter(d => d.featured).map(card).join("");
+  $$("[data-scroll]").forEach(b => b.addEventListener("click", () => {
+    const row = $(b.dataset.target);
+    row.scrollBy({ left: +b.dataset.scroll * row.clientWidth * 0.8, behavior: "smooth" });
   }));
 
-  /* ---------- handlekurv ---------- */
-  const KEY = "jf-cart";
-  let cart = JSON.parse(localStorage.getItem(KEY) || "{}");
-  const save = () => { localStorage.setItem(KEY, JSON.stringify(cart)); drawCart(); };
-  const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
-  const total = () => Object.entries(cart).reduce((s, [id, q]) => s + (byId(id) ? priceOf(byId(id)) * q : 0), 0);
-
-  function drawCart() {
-    $$(".cart-count").forEach(el => { el.textContent = count(); el.hidden = !count(); });
-    const list = $("#cart-items"); if (!list) return;
-    const ids = Object.keys(cart).filter(byId);
-    list.innerHTML = ids.length ? ids.map(id => { const m = byId(id); return `
-      <li><img src="${IMG + m.img}" alt=""><div><b>${m.name}</b><small>${kr(priceOf(m))}</small></div>
-        <div class="qty"><button data-dec="${id}" aria-label="Fjern én">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Legg til én">+</button></div></li>`; }).join("")
-      : `<li class="empty">Kurven er tom. <a href="meny.html">Se menyen</a></li>`;
-    $("#cart-total").textContent = kr(total());
-    $("#checkout").hidden = !ids.length;
+  /* menu page */
+  const grid = $("#menu-grid"), tabs = $("#tabs"), search = $("#search");
+  let cat = "alle";
+  function renderMenu() {
+    const q = (search && search.value || "").trim().toLowerCase();
+    const list = MENU.filter(d => (cat === "alle" || d.cat === cat) && (!q || (d.name + " " + d.desc).toLowerCase().includes(q)));
+    grid.innerHTML = list.length ? list.map(card).join("") : '<p class="empty">Ingen retter passer søket ditt.</p>';
+    syncCards();
+  }
+  if (grid) {
+    const fromHash = location.hash.slice(1);
+    if (CATS[fromHash]) cat = fromHash;
+    tabs.innerHTML = Object.entries(CATS).map(([k, v]) => `<button type="button" class="tab" role="tab" data-cat="${k}" aria-selected="${k === cat}">${v}</button>`).join("");
+    tabs.addEventListener("click", e => {
+      const t = e.target.closest("[data-cat]"); if (!t) return;
+      cat = t.dataset.cat;
+      $$(".tab", tabs).forEach(b => b.setAttribute("aria-selected", b === t));
+      history.replaceState(null, "", cat === "alle" ? location.pathname : "#" + cat);
+      renderMenu();
+    });
+    search && search.addEventListener("input", renderMenu);
+    renderMenu();
   }
 
-  const drawer = $("#cart");
-  const openCart = () => { drawer.classList.add("open"); document.body.classList.add("lock"); };
-  const closeCart = () => { drawer.classList.remove("open"); document.body.classList.remove("lock"); };
+  /* cart */
+  const KEY = "jf-cart";
+  let cart = {};
+  try { cart = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { cart = {}; }
+  const count = () => Object.values(cart).reduce((a, b) => a + b, 0);
+  const total = () => Object.entries(cart).reduce((s, [id, q]) => s + (byId(id) ? cost(byId(id)) * q : 0), 0);
+  function change(id, n) {
+    cart[id] = (cart[id] || 0) + n;
+    if (cart[id] <= 0) delete cart[id];
+    localStorage.setItem(KEY, JSON.stringify(cart));
+    render();
+    if (n > 0) $$("[data-cart-count]").forEach(el => { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); });
+  }
+  function syncCards() {
+    $$("[data-card]").forEach(c => {
+      const q = cart[c.dataset.card] || 0;
+      $(".add-btn", c).hidden = q > 0;
+      const s = $(".qty", c); s.hidden = !q; $("span", s).textContent = q;
+    });
+  }
+  function render() {
+    $$("[data-cart-count]").forEach(el => { el.textContent = count(); el.hidden = !count(); });
+    const list = $("#cart-items");
+    if (list) {
+      const ids = Object.keys(cart).filter(byId);
+      list.innerHTML = ids.length ? ids.map(id => {
+        const d = byId(id), q = cart[id];
+        return `<li class="cart-item"><img src="images/web/${d.img}" alt="">
+          <div><strong>${esc(d.name)}</strong><small>${kr(cost(d))} · sum ${kr(cost(d) * q)}</small></div>
+          <div class="qty"><button type="button" data-dec="${id}" aria-label="Fjern én">${MINUS}</button><span>${q}</span><button type="button" data-inc="${id}" aria-label="Legg til én">${PLUS}</button></div></li>`;
+      }).join("") : '<li class="cart-empty">Kurven er tom.<br><a class="link" href="meny.html">Se menyen</a></li>';
+      $("#cart-total").textContent = kr(total());
+      $("#checkout").hidden = !ids.length;
+    }
+    syncCards();
+  }
+
+  /* toast */
+  const toastEl = $("#toast"); let tTimer;
+  function toast(msg) {
+    if (!toastEl) return;
+    $("span", toastEl).textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(tTimer); tTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  /* drawer */
+  let lastFocus;
+  function openCart() {
+    lastFocus = document.activeElement;
+    document.body.classList.add("cart-open");
+    $("#done").hidden = true; $("#cart-main").hidden = false;
+    setTimeout(() => $("#cart .icon-btn").focus(), 50);
+  }
+  function closeCart() {
+    document.body.classList.remove("cart-open");
+    lastFocus && lastFocus.focus && lastFocus.focus();
+  }
 
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-add],[data-inc],[data-dec],[data-open-cart],[data-close-cart]");
     if (!t) return;
-    if (t.dataset.add) { cart[t.dataset.add] = (cart[t.dataset.add] || 0) + 1; save(); toast(`${byId(t.dataset.add).name} lagt i kurven`); bump(); }
-    if (t.dataset.inc) { cart[t.dataset.inc]++; save(); }
-    if (t.dataset.dec) { if (--cart[t.dataset.dec] <= 0) delete cart[t.dataset.dec]; save(); }
-    if ("openCart" in t.dataset) openCart();
-    if ("closeCart" in t.dataset) closeCart();
+    if (t.dataset.add) { change(t.dataset.add, 1); toast(byId(t.dataset.add).name + " er lagt i kurven"); }
+    else if (t.dataset.inc) change(t.dataset.inc, 1);
+    else if (t.dataset.dec) change(t.dataset.dec, -1);
+    else if (t.hasAttribute("data-open-cart")) { toastEl && toastEl.classList.remove("show"); openCart(); }
+    else closeCart();
   });
-  document.addEventListener("keydown", e => e.key === "Escape" && closeCart());
-  const bump = () => { const b = $(".cart-btn"); b?.classList.remove("bump"); void b?.offsetWidth; b?.classList.add("bump"); };
+  addEventListener("keydown", e => { if (e.key === "Escape") { closeCart(); document.body.classList.remove("nav-open"); } });
 
-  /* ---------- toast ---------- */
-  let tt;
-  function toast(msg) {
-    let el = $(".toast"); if (!el) { el = document.createElement("div"); el.className = "toast"; el.setAttribute("role", "status"); document.body.append(el); }
-    el.textContent = msg; el.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => el.classList.remove("show"), 2200);
+  /* forms */
+  async function send(data) {
+    if (!window.FORMSPREE_ID) { await new Promise(r => setTimeout(r, 500)); return true; }
+    try {
+      const r = await fetch("https://formspree.io/f/" + window.FORMSPREE_ID, {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data)
+      });
+      return r.ok;
+    } catch (e) { return false; }
   }
 
-  /* ---------- skjema (bestilling + kontakt) ---------- */
-  async function send(form, extra) {
-    const data = Object.fromEntries(new FormData(form)); Object.assign(data, extra || {});
-    if (!FORMSPREE_ID) { await new Promise(r => setTimeout(r, 600)); return true; } // demo-modus
-    const res = await fetch("https://formspree.io/f/" + FORMSPREE_ID, {
-      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
-    return res.ok;
-  }
-  function handle(form, getExtra, onOk) {
-    form?.addEventListener("submit", async e => {
-      e.preventDefault();
-      const btn = $("button[type=submit]", form), status = $(".form-status", form);
-      btn.disabled = true; btn.dataset.label ??= btn.textContent; btn.textContent = "Sender…";
-      try {
-        const ok = await send(form, getExtra?.());
-        status.className = "form-status " + (ok ? "ok" : "err");
-        status.textContent = ok ? (FORMSPREE_ID ? "Takk! Vi har mottatt det." : "Takk! (demo – ingenting ble sendt)") : "Noe gikk galt. Prøv igjen.";
-        if (ok) { form.reset(); onOk?.(); }
-      } catch { status.className = "form-status err"; status.textContent = "Ingen forbindelse. Prøv igjen."; }
-      btn.disabled = false; btn.textContent = btn.dataset.label;
-    });
-  }
-  handle($("#checkout"), () => ({
-    _subject: "Ny bestilling – Jens Falafel",
-    bestilling: Object.entries(cart).map(([id, q]) => `${q} × ${byId(id).name}`).join(", "),
-    sum: kr(total()) }), () => { cart = {}; save(); });
-  handle($("#contact-form"), () => ({ _subject: "Melding fra nettsiden" }));
+  const checkout = $("#checkout");
+  checkout && checkout.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = $("button[type=submit]", checkout), f = new FormData(checkout);
+    btn.disabled = true; btn.textContent = "Sender …";
+    const lines = Object.entries(cart).filter(([id]) => byId(id)).map(([id, q]) => `${q} x ${byId(id).name}`);
+    const nr = "JF-" + Math.floor(1000 + Math.random() * 9000);
+    const ok = await send({ type: "Bestilling", ordre: nr, navn: f.get("navn"), telefon: f.get("telefon"), henting: f.get("henting"), retter: lines.join(", "), totalt: kr(total()) });
+    btn.disabled = false; btn.textContent = "Bestill for henting";
+    if (!ok) { toast("Noe gikk galt. Prøv igjen eller ring oss."); return; }
+    $("#done-nr").textContent = nr;
+    $("#done-time").textContent = f.get("henting").toLowerCase();
+    cart = {}; localStorage.removeItem(KEY); render(); checkout.reset();
+    $("#cart-main").hidden = true; $("#done").hidden = false;
+  });
 
-  /* ---------- åpent nå ---------- */
-  const open = $("#open-now");
-  if (open) {
-    const d = new Date(), h = d.getHours() + d.getMinutes() / 60, day = d.getDay();
-    const [o, c] = day === 0 ? [13, 21] : day === 5 || day === 6 ? [11, 24] : [11, 22];
-    const isOpen = h >= o && h < c;
-    open.textContent = isOpen ? "Åpent nå" : "Stengt nå"; open.classList.add(isOpen ? "on" : "off");
-  }
+  const contact = $("#contact-form");
+  contact && contact.addEventListener("submit", async e => {
+    e.preventDefault();
+    const btn = $("button[type=submit]", contact);
+    btn.disabled = true; btn.textContent = "Sender …";
+    const ok = await send({ type: "Melding", ...Object.fromEntries(new FormData(contact)) });
+    btn.disabled = false; btn.textContent = "Send melding";
+    const msg = $("#contact-msg");
+    msg.hidden = false;
+    msg.textContent = ok ? "Takk for meldingen! Vi svarer innen én arbeidsdag." : "Noe gikk galt. Send oss gjerne en e-post i stedet.";
+    if (ok) contact.reset();
+  });
 
-  /* ---------- animasjon ---------- */
-  const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-  function observe() { $$(".reveal:not(.in)").forEach(el => io ? io.observe(el) : el.classList.add("in")); }
-  observe();
+  /* reveal on scroll */
+  const io = "IntersectionObserver" in window && new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { threshold: 0.12 });
+  $$(".reveal").forEach(el => io ? io.observe(el) : el.classList.add("in"));
 
-  $$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
-  drawCart();
+  render();
 })();
