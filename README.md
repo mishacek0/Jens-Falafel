@@ -1,4 +1,4 @@
-# Jens Falafel 🧆
+# Jens Falafel
 
 Nettside for en falafelrestaurant i Oslo (HTML, CSS og vanilla JavaScript).
 
